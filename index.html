@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#273e36">
+  <title>我的梁山 · 英雄擂台</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <span class="brand-seal" aria-hidden="true">梁</span>
+      <span>我的梁山</span>
+    </a>
+    <nav aria-label="主要导航">
+      <a href="#heroes">认识好汉</a>
+      <a href="#arena">英雄比武</a>
+      <a href="#rankings">我的排行榜</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <p class="intro-label">水浒传 · 英雄擂台</p>
+      <h1>三位好汉，<br class="mobile-break">谁更厉害？</h1>
+      <p>看看他们的故事，再排出你心里的英雄榜。</p>
+      <a class="primary-button" href="#arena">开始比武 <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section id="heroes" class="section">
+      <div class="section-heading">
+        <h2>认识好汉</h2>
+        <span class="section-note">本次 3 位英雄</span>
+      </div>
+      <div id="hero-cards" class="hero-grid"></div>
+    </section>
+
+    <section id="arena" class="section arena">
+      <div class="section-heading">
+        <h2>英雄比武</h2>
+        <span class="section-note">按故事来判断</span>
+      </div>
+      <div class="arena-panel">
+        <div id="scenarios" class="scenario-tabs" role="group" aria-label="比武场景"></div>
+        <h3 id="arena-question"></h3>
+        <div id="contenders" class="contender-grid"></div>
+        <div id="verdict" class="verdict" aria-live="polite"></div>
+        <a class="text-link" href="#rankings">排出我的名次 →</a>
+      </div>
+    </section>
+
+    <section id="rankings" class="section">
+      <div class="section-heading">
+        <h2>我的梁山排行榜</h2>
+        <span class="section-note">点好汉加入榜单，再调整顺序</span>
+      </div>
+      <div id="ranking-boards" class="ranking-grid"></div>
+      <p id="ranking-feedback" class="status-line" aria-live="polite">榜单保存在这台设备上。</p>
+    </section>
+
+    <footer class="site-footer">
+      <p>人物座次参考《水浒传》百回本，擂台为依据故事设计的趣味讨论。</p>
+      <a href="https://zh.wikisource.org/wiki/水滸傳_(100回本)/第071回" target="_blank" rel="noopener noreferrer">原著第七十一回 · 梁山泊英雄排座次 ↗</a>
+    </footer>
+  </main>
+
+  <dialog id="hero-dialog" aria-labelledby="hero-dialog-title">
+    <div class="dialog-header">
+      <h2 id="hero-dialog-title">人物故事</h2>
+      <button type="button" class="icon-button" data-close="hero-dialog" aria-label="关闭故事">×</button>
+    </div>
+    <div id="hero-detail"></div>
+  </dialog>
+
+  <dialog id="portrait-dialog" aria-labelledby="portrait-title">
+    <div class="dialog-header">
+      <h2 id="portrait-title">创作英雄画像</h2>
+      <button type="button" class="icon-button" data-close="portrait-dialog" aria-label="关闭创作">×</button>
+    </div>
+    <div class="portrait-editor">
+      <p>想象他长什么样？写下他的衣服、武器、表情和背景。</p>
+      <label for="portrait-prompt">我的画像描述</label>
+      <textarea id="portrait-prompt" rows="5" maxlength="500"></textarea>
+      <div class="editor-actions">
+        <button type="button" id="copy-prompt" class="secondary-button">复制描述</button>
+        <button type="button" id="generate-portrait" class="primary-button" hidden>生成画像</button>
+        <button type="button" id="choose-portrait" class="secondary-button">导入画像</button>
+        <input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+      <p id="portrait-status" class="status-line" aria-live="polite"></p>
+      <button type="button" id="remove-portrait" class="subtle-button" hidden>移除当前画像</button>
+    </div>
+  </dialog>
+</body>
+</html>
