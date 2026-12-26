@@ -26,3 +26,10 @@
 - 改动　增加导入后的明确说明，导入完成提示首页已更新。将输入文件限制放宽到 8 MB，保存前缩放到最长边 1400 像素并压缩，降低浏览器本机存储失败的概率。
 - 验证　`npm test`、`node --check src/heroes.js`、`node --check src/main.js`、`node --check src/portrait.js`、`git diff --check`。
 - 剩余风险　本轮未使用 Ego Lite 做真实文件选择和刷新验收，浏览器接入主机仍不可用。
+
+## 2026-12-26 · 修复图片解码失败时的导入回退
+
+- 触发　实际试用一张 1024×1024、约 2 MB 的有效 PNG 时，需要确认导入链路能够完成。
+- 发现　当前浏览器中该文件可以成功导入并在刷新后保留。原代码仍存在边界风险，图片解码或 Canvas 压缩抛错时会直接失败。
+- 改动　图片解码或压缩失败时回退到原始 Data URL，仍然允许首页显示图片。新增自动化回退测试。
+- 验证　Ego Lite 实际选择指定 PNG，导入后首页显示，刷新后仍显示。另运行 `npm test`、`node --check src/portrait.js` 和 `git diff --check`。

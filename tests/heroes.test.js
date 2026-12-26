@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { heroes, heroById, chapterUrl, createPortraitPrompt, portraitStyles } from '../src/heroes.js';
+import { readPortrait } from '../src/portrait.js';
 
 test('图鉴包含完整的 108 将座次，且每位人物有独立资料', () => {
   assert.equal(heroes.length, 108);
@@ -45,5 +46,27 @@ test('四种画风都能生成包含人物身份的完整提示词', () => {
     assert.match(prompt, /豹子头/);
     assert.match(prompt, /梁山山水/);
     assert.match(prompt, /不要现代服装/);
+  }
+});
+
+test('图片解码或压缩失败时仍然可以导入原始图片', async () => {
+  const previousFileReader = globalThis.FileReader;
+  const previousImage = globalThis.Image;
+  const previousDocument = globalThis.document;
+  globalThis.FileReader = class {
+    result = 'data:image/png;base64,raw-image';
+    readAsDataURL() { this.onload(); }
+  };
+  globalThis.Image = class {
+    set src(_value) { this.onerror(); }
+  };
+  globalThis.document = {};
+  try {
+    const result = await readPortrait({ type: 'image/png', size: 2 * 1024 * 1024 });
+    assert.equal(result, 'data:image/png;base64,raw-image');
+  } finally {
+    globalThis.FileReader = previousFileReader;
+    globalThis.Image = previousImage;
+    globalThis.document = previousDocument;
   }
 });
