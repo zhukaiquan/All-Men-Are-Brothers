@@ -37,7 +37,7 @@ test('人物画像提示词包含儿童安全风格约束', () => {
   }
 });
 
-test('三种画风都能生成包含人物身份的完整提示词', () => {
+test('四种画风都能生成包含人物身份的完整提示词', () => {
   const hero = heroById('lin-chong');
   for (const styleId of Object.keys(portraitStyles)) {
     const prompt = createPortraitPrompt(hero, styleId);
