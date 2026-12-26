@@ -1,10 +1,11 @@
-import { heroes, heroById, chapterUrl, sourceNote } from './heroes.js';
+import { heroes, heroById, chapterUrl, sourceNote, createPortraitPrompt, portraitStyles } from './heroes.js';
 import { portraitEndpoint, generatePortrait, readPortrait } from './portrait.js';
 
 const $ = (selector) => document.querySelector(selector);
 let storage;
 try { storage = window.localStorage; } catch { storage = null; }
 let portraitHero = null;
+let portraitStyle = 'ink-wash';
 const drafts = {};
 const portraits = loadPortraits();
 
@@ -103,7 +104,9 @@ function showPortraitEditor(id) {
   portraitHero = id;
   const hero = heroById(id);
   $('#portrait-title').textContent = `创作${hero.name}的画像`;
-  $('#portrait-prompt').value = drafts[id] ?? hero.prompt;
+  portraitStyle = 'ink-wash';
+  $('#portrait-style').value = portraitStyle;
+  $('#portrait-prompt').value = drafts[`${id}:${portraitStyle}`] ?? createPortraitPrompt(hero, portraitStyle);
   $('#portrait-status').textContent = portraitEndpoint
     ? '写好描述，就可以生成你的专属画像。'
     : '可以复制描述到 GPT 图片，再把生成的 PNG、JPG 或 WebP 画像导入这里。';
@@ -134,7 +137,15 @@ $('#clear-search').addEventListener('click', () => {
   renderHeroes();
   $('#hero-search').focus();
 });
-$('#portrait-prompt').addEventListener('input', (event) => { drafts[portraitHero] = event.target.value; });
+$('#portrait-prompt').addEventListener('input', (event) => { drafts[`${portraitHero}:${portraitStyle}`] = event.target.value; });
+$('#portrait-style').addEventListener('change', (event) => {
+  portraitStyle = event.target.value;
+  const hero = heroById(portraitHero);
+  const prompt = createPortraitPrompt(hero, portraitStyle);
+  drafts[`${portraitHero}:${portraitStyle}`] = prompt;
+  $('#portrait-prompt').value = prompt;
+  $('#portrait-status').textContent = `${portraitStyles[portraitStyle].label}提示词已换好，可以继续按孩子的想法修改。`;
+});
 $('#copy-prompt').addEventListener('click', async () => {
   const field = $('#portrait-prompt');
   try { await navigator.clipboard.writeText(field.value); $('#portrait-status').textContent = '描述已复制，可以粘贴到 GPT 图片中。'; }

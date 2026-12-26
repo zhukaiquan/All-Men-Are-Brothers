@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { heroes, heroById, chapterUrl } from '../src/heroes.js';
+import { heroes, heroById, chapterUrl, createPortraitPrompt, portraitStyles } from '../src/heroes.js';
 
 test('图鉴包含完整的 108 将座次，且每位人物有独立资料', () => {
   assert.equal(heroes.length, 108);
@@ -29,8 +29,21 @@ test('每个人的关联人物都存在，并且可以继续探索', () => {
 
 test('人物画像提示词包含儿童安全风格约束', () => {
   for (const hero of heroes) {
-    assert.match(hero.prompt, /儿童故事绘本风格/);
-    assert.match(hero.prompt, /无血腥/);
-    assert.match(hero.prompt, /无文字水印/);
+    assert.match(hero.prompt, /儿童水墨国风绘本/);
+    assert.match(hero.prompt, /宣纸肌理/);
+    assert.match(hero.prompt, /宋代衣冠/);
+    assert.match(hero.prompt, /不要血腥/);
+    assert.match(hero.prompt, /文字水印/);
+  }
+});
+
+test('三种画风都能生成包含人物身份的完整提示词', () => {
+  const hero = heroById('lin-chong');
+  for (const styleId of Object.keys(portraitStyles)) {
+    const prompt = createPortraitPrompt(hero, styleId);
+    assert.match(prompt, /林冲/);
+    assert.match(prompt, /豹子头/);
+    assert.match(prompt, /梁山山水/);
+    assert.match(prompt, /不要现代服装/);
   }
 });

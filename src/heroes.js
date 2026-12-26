@@ -2,6 +2,31 @@ export const chapterUrl = (chapter) => `https://zh.wikisource.org/wiki/水滸傳
 
 const sourceNote = '首版是配合播客的儿童导读，故事用简短语言概括原著情节。';
 
+export const portraitStyles = {
+  'ink-wash': {
+    label: '儿童水墨国风',
+    description: '宣纸、墨线、淡墨晕染和青绿山水留白，保留可爱的儿童绘本感。',
+    render: (hero) => `儿童水墨国风绘本，参考中国宋代水墨人物画与工笔重彩，不要泛泛的西式卡通。宣纸肌理，墨线勾勒，淡墨晕染，青绿山水留白，少量朱砂和石青点色，宋代衣冠、梁山山水和传统云水纹。人物采用可亲的儿童绘本比例，单人物居中，全身角色立绘，轮廓清楚，面部表情勇敢又友善。`
+  },
+  'green-landscape': {
+    label: '青绿山水国风',
+    description: '青绿山水画卷、宋代服饰和传统纹样，画面更鲜明。',
+    render: (hero) => `青绿山水国风儿童绘本，构图像一幅展开的宋代山水长卷，石青、石绿、赭石和金色配色，宋代衣冠，传统云纹、水纹、山石和松树，细致的工笔线条与柔和动画角色结合。人物单独站在画面中央，全身像，姿态有故事感，表情明亮亲切，适合8至10岁儿童。`
+  },
+  'chibi-card': {
+    label: 'Q 版国风英雄卡',
+    description: '更接近孩子喜欢的收藏卡，保留宋代服饰、兵器和国风背景。',
+    render: (hero) => `Q版国风英雄卡，头身比例约1:3，圆润可爱但保留${hero.name}的辨识度。使用宋代服饰、传统兵器、青绿山水背景、祥云和纸张纹理，鲜明的青绿、朱红、赭石配色，单人物居中，全身角色立绘，动作清楚，像儿童可以收藏的故事卡。`
+  }
+};
+
+const negativePrompt = '不要现代服装，不要西式盔甲，不要科幻元素，不要日漫赛博风，不要写实战争海报，不要血腥，不要伤口，不要恐怖，画面不出现文字水印。';
+
+export const createPortraitPrompt = (hero, styleId = 'ink-wash') => {
+  const style = portraitStyles[styleId] ?? portraitStyles['ink-wash'];
+  return `中国古典小说《水浒传》中的${hero.name}，绰号“${hero.nickname}”，人物特点是${hero.focus}。${style.render(hero)}他穿着符合宋代背景的服装，手持能体现人物身份的${hero.focus.split('、')[0]}相关兵器或道具，背景加入梁山山水。画面适合8至10岁儿童，${negativePrompt}`;
+};
+
 const records = [
   { id: 'song-jiang', name: '宋江', nickname: '及时雨', star: '天魁星', seat: 1, focus: '仗义、组织、善于团结' },
   { id: 'lu-junyi', name: '卢俊义', nickname: '玉麒麟', star: '天罡星', seat: 2, focus: '武艺、骑战、沉稳' },
@@ -303,7 +328,7 @@ export const heroes = records.map((record, index) => {
     color: colors[index % colors.length],
     intro: `${record.nickname}，梁山第${record.seat}位好汉，擅长${record.focus}。`,
     traits: record.focus.split('、'),
-    prompt: `中国古典小说《水浒传》中的${record.name}，绰号“${record.nickname}”，${record.focus}，儿童故事绘本风格，明亮温暖，全身角色立绘，适合8至10岁儿童，无血腥、无恐怖、无文字水印。`,
+    prompt: createPortraitPrompt(record),
     stories: [highlight],
     relations
   };
