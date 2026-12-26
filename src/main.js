@@ -94,7 +94,7 @@ function showHero(id) {
 function savePortrait(id, value) {
   if (value) portraits[id] = value; else delete portraits[id];
   refreshPortrait(id);
-  let message = value ? '画像已更新！' : '画像已移除。';
+  let message = value ? '画像已更新，已显示在首页人物卡上。' : '画像已移除。';
   try { storage?.setItem('liangshan-portraits-v1', JSON.stringify(portraits)); }
   catch { message += ' 本次可查看，但浏览器无法长期保存。'; }
   return message;

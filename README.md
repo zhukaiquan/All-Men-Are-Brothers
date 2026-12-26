@@ -49,7 +49,7 @@ IMAGE_PROMPTS.md        GPT 图片提示词模板
 
 ## 画像创作接口
 
-当前版本的画像入口支持编写描述、复制描述和导入图片。导入的 PNG、JPEG、WebP 文件限定为 750 KB 以内，保存在本机浏览器。可直接参考 [IMAGE_PROMPTS.md](IMAGE_PROMPTS.md)。
+当前版本的画像入口支持编写描述、复制描述和导入图片。外部生成完成后，点击“导入画像”即可把图片显示在首页人物卡上。PNG、JPEG、WebP 原文件限定为 8 MB 以内，页面会缩放到最长边 1400 像素并压缩后保存在本机浏览器。可直接参考 [IMAGE_PROMPTS.md](IMAGE_PROMPTS.md)。
 
 接入自己的生成服务时，在 `src/portrait.js` 中将 `portraitEndpoint` 配置为同源后端地址（例如 `/api/portraits`），页面会显示生成按钮。接口约定如下。
 
