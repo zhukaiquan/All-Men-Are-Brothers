@@ -40,6 +40,15 @@ h1 { margin: 6px 0 10px; font-family: "Songti SC", "STSong", "Noto Serif SC", se
 .secondary-button { background: var(--white); color: var(--ink); border-color: var(--line); }
 .secondary-button:hover { border-color: var(--accent); }
 .section { margin-top: 36px; scroll-margin-top: 20px; }
+.story-start { padding: 21px 22px; border: 1px solid #d7c28f; border-radius: 14px; background: linear-gradient(135deg, #fff9e9, #fffdf7); }
+.story-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.story-feature { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.story-feature-main { display: flex; width: 100%; min-height: 172px; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px; border: 0; color: var(--ink); background: transparent; text-align: left; }
+.story-feature-main:hover strong, .story-feature-main:hover em { color: var(--accent); }
+.story-feature-kicker { color: var(--muted); font-size: 12px; }
+.story-feature-main strong { font-family: "Songti SC", "STSong", serif; font-size: 21px; }
+.story-feature-main span:not(.story-feature-kicker) { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.story-feature-main em { margin-top: auto; color: var(--hero-color); font-size: 13px; font-style: normal; font-weight: 700; }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 15px; }
 h2 { font-family: "Songti SC", "STSong", serif; font-size: 27px; font-weight: 800; }
 .section-subtitle { color: var(--muted); margin-top: 3px; font-size: 14px; }
@@ -118,6 +127,8 @@ textarea { width: 100%; resize: vertical; padding: 10px 12px; border: 1px solid 
   .intro { padding: 25px 20px 28px; border-radius: 12px; }
   .section { margin-top: 28px; }
   .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .story-feature-grid { grid-template-columns: 1fr; }
+  .story-feature-main { min-height: 0; }
   .portrait { height: 115px; }
   .portrait::before { width: 90px; height: 90px; }
   .portrait::after { width: 78px; height: 78px; }

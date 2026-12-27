@@ -24,6 +24,23 @@ function sourceLink(chapter) {
   return `<a class="source" href="${chapterUrl(chapter)}" target="_blank" rel="noopener noreferrer">查看原著第 ${chapter} 回 ↗</a>`;
 }
 
+function renderStoryFeatures() {
+  const featured = ['wu-song', 'lin-chong', 'lu-zhishen'].map((id) => heroById(id));
+  $('#story-features').innerHTML = featured.map((hero) => {
+    const story = hero.stories[0];
+    return `
+      <article class="story-feature ${hero.color}">
+        <button class="story-feature-main" data-story="${hero.id}" aria-label="阅读${hero.name}的儿童版故事">
+          <span class="story-feature-kicker">${hero.nickname} · 第 ${hero.seat} 位</span>
+          <strong>${story.title}</strong>
+          <span>${story.text}</span>
+          <em>阅读${hero.name}的儿童版故事 →</em>
+        </button>
+      </article>
+    `;
+  }).join('');
+}
+
 function renderHeroes(query = '') {
   const normalized = query.trim().toLowerCase();
   const visible = heroes.filter((hero) => [hero.name, hero.nickname, hero.star, hero.focus].join(' ').toLowerCase().includes(normalized));
@@ -41,7 +58,7 @@ function renderHeroes(query = '') {
           <p class="hero-meta">${hero.star} · ${hero.focus.split('、').slice(0, 2).join(' · ')}</p>
           <p class="hero-intro">${hero.intro}</p>
           <div class="traits">${hero.traits.map((trait) => `<span class="trait">${trait}</span>`).join('')}</div>
-          <span class="card-link">查看人物与故事 →</span>
+          <span class="card-link">📖 读儿童版故事 →</span>
         </div>
       </button>
       <button class="portrait-button" data-create="${hero.id}" aria-label="创作${hero.name}画像">✎ 创作画像</button>
@@ -180,4 +197,5 @@ $('#generate-portrait').addEventListener('click', async () => {
   finally { if (portraitHero === id) $('#generate-portrait').disabled = false; }
 });
 
+renderStoryFeatures();
 renderHeroes();
