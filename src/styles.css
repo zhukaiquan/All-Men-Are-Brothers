@@ -59,7 +59,7 @@ h2 { font-family: "Songti SC", "STSong", serif; font-size: 27px; font-weight: 80
 .search-bar input::placeholder { color: #9a9b91; }
 .subtle-button { min-height: 40px; color: var(--muted); background: none; border: 0; font-size: 14px; padding: 3px 4px; }
 .hero-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.hero-card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--white); min-width: 0; }
+.hero-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--white); min-width: 0; }
 .jade { --hero-color: #32665c; --hero-light: #e0ece5; }
 .amber { --hero-color: #966426; --hero-light: #fbebc9; }
 .red { --hero-color: #a44e3b; --hero-light: #f8e2d7; }
@@ -73,7 +73,7 @@ h2 { font-family: "Songti SC", "STSong", serif; font-size: 27px; font-weight: 80
 .portrait-letter { font-size: 82px; color: var(--hero-color); font-weight: 900; font-family: "Songti SC", "STSong", serif; line-height: 1; text-shadow: 2px 3px 0 #fff9; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 .seat-badge { position: absolute; top: 9px; left: 9px; background: #fffdf0ed; color: #3d483d; border-radius: 6px; padding: 4px 7px; font-size: 11px; font-weight: 700; }
-.portrait-button { position: absolute; right: 8px; bottom: 8px; min-height: 34px; border-radius: 7px; border: 1px solid #c5bead; padding: 5px 8px; background: #fffdf4ed; color: var(--ink); font-size: 11px; font-weight: 650; }
+.portrait-button { margin: auto 12px 12px; min-height: 34px; border-radius: 7px; border: 1px solid #c5bead; padding: 5px 8px; background: #fffdf4ed; color: var(--ink); font-size: 11px; font-weight: 650; }
 .hero-body { padding: 12px 13px 14px; }
 .hero-name { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .hero-name h3 { font-family: "Songti SC", "STSong", serif; font-size: 23px; line-height: 1.2; }
@@ -96,6 +96,7 @@ h2 { font-family: "Songti SC", "STSong", serif; font-size: 27px; font-weight: 80
 dialog { width: min(590px, calc(100% - 32px)); max-height: 86vh; max-height: 86dvh; padding: 0; border: 1px solid var(--line); background: var(--white); border-radius: 14px; color: var(--ink); overflow: auto; }
 dialog::backdrop { background: #172a22a0; }
 .dialog-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+#hero-dialog .dialog-header { position: sticky; top: 0; z-index: 1; background: var(--white); }
 .dialog-header h2 { font-size: 26px; }
 .icon-button { background: var(--paper); border: 1px solid var(--line); color: var(--ink); height: 42px; width: 42px; font-size: 26px; line-height: 1; border-radius: 8px; }
 #hero-detail, .portrait-editor { padding: 20px 22px; }
@@ -108,7 +109,7 @@ dialog::backdrop { background: #172a22a0; }
 .story { border-top: 1px solid var(--line); padding: 15px 0; }
 .story-label { margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
 .story h3 { font-size: 20px; margin-bottom: 5px; }
-.story-reading { display: grid; gap: 9px; line-height: 1.75; }
+.story-reading { display: grid; gap: 12px; font-size: 17px; line-height: 1.85; }
 .source { color: var(--accent); display: inline-block; font-size: 13px; text-decoration: underline; margin-top: 8px; }
 .relation-title { font-size: 20px; margin: 8px 0 8px; }
 .relation-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
@@ -134,7 +135,7 @@ textarea { width: 100%; resize: vertical; padding: 10px 12px; border: 1px solid 
   .portrait::before { width: 90px; height: 90px; }
   .portrait::after { width: 78px; height: 78px; }
   .portrait-letter { font-size: 62px; }
-  .portrait-button { right: 5px; bottom: 5px; min-height: 29px; padding: 4px 5px; font-size: 10px; }
+  .portrait-button { margin: auto 10px 10px; }
   .hero-body { padding: 10px 10px 11px; }
   .hero-name { gap: 5px; }
   .hero-name h3 { font-size: 20px; }

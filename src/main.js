@@ -24,10 +24,6 @@ function sourceLink(chapter) {
   return `<a class="source" href="${chapterUrl(chapter)}" target="_blank" rel="noopener noreferrer">查看原著第 ${chapter} 回 ↗</a>`;
 }
 
-function storyReading(story) {
-  return story.reading ?? [story.text];
-}
-
 function renderStoryFeatures() {
   const featured = ['wu-song', 'lin-chong', 'lu-zhishen'].map((id) => heroById(id));
   $('#story-features').innerHTML = featured.map((hero) => {
@@ -37,7 +33,7 @@ function renderStoryFeatures() {
         <button class="story-feature-main" data-story="${hero.id}" aria-label="阅读${hero.name}的儿童版故事">
           <span class="story-feature-kicker">${hero.nickname} · 第 ${hero.seat} 位</span>
           <strong>${story.title}</strong>
-          <span>${storyReading(story)[0]}</span>
+          <span>${story.reading[0]}</span>
           <em>阅读${hero.name}的儿童版故事 →</em>
         </button>
       </article>
@@ -62,7 +58,7 @@ function renderHeroes(query = '') {
           <p class="hero-meta">${hero.star} · ${hero.focus.split('、').slice(0, 2).join(' · ')}</p>
           <p class="hero-intro">${hero.intro}</p>
           <div class="traits">${hero.traits.map((trait) => `<span class="trait">${trait}</span>`).join('')}</div>
-          <span class="card-link">📖 读儿童版故事 →</span>
+          <span class="card-link">📖 读《${hero.stories[0].title}》 →</span>
         </div>
       </button>
       <button class="portrait-button" data-create="${hero.id}" aria-label="创作${hero.name}画像">✎ 创作画像</button>
@@ -92,22 +88,24 @@ function showHero(id) {
   $('#hero-dialog-title').textContent = `${hero.name} · ${hero.nickname}`;
   const storyMarkup = hero.stories.map((story) => `
     <article class="story">
-      <p class="story-label">儿童版故事</p>
+      <p class="story-label">儿童版故事${story.cast.length > 1 ? ' · ' + story.cast.join('、') : ''}</p>
       <h3>${story.title}</h3>
-      <div class="story-reading">${storyReading(story).map((paragraph) => `<p>${paragraph}</p>`).join('')}</div>
-      ${sourceLink(story.chapter)}
+      <div class="story-reading">${story.reading.map((paragraph) => `<p>${paragraph}</p>`).join('')}</div>
+      ${story.chapters.map(sourceLink).join(' ')}
     </article>
   `).join('');
-  const relations = hero.relations.map(({ relatedId, note, chapter }) => {
+  const relations = hero.relations.map(({ relatedId }) => {
     const related = heroById(relatedId);
-    return `<li><button data-story="${related.id}"><strong>${related.name}</strong><span>${note}</span><small>从第 ${chapter} 回继续</small> →</button></li>`;
+    const next = related.stories[0];
+    const label = hero.stories.includes(next) ? '同一篇' : `第 ${next.chapters.join('、')} 回`;
+    return `<li><button data-story="${related.id}"><strong>${related.name}</strong><span>《${next.title}》</span><small>${label} →</small></button></li>`;
   }).join('');
   $('#hero-detail').innerHTML = `
     <div class="detail-hero-head"><span class="detail-seal ${hero.color}">${hero.name[0]}</span><div><p class="detail-kicker">梁山第 ${hero.seat} 位 · ${hero.star}</p><h3>${hero.name} · ${hero.nickname}</h3></div></div>
     <p class="detail-intro">${hero.intro}</p>
     <p class="detail-note">${sourceNote}</p>
     ${storyMarkup}
-    <h3 class="relation-title">从故事认识谁？</h3>
+    <h3 class="relation-title">接着读谁的故事？</h3>
     <ul class="relation-list">${relations}</ul>
   `;
   const dialog = $('#hero-dialog');
