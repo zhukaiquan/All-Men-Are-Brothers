@@ -37,6 +37,14 @@ test('每位好汉都有独立的儿童版故事，而不是重复的占位内�
   }
 });
 
+test('首页推荐的三篇故事有可以连续阅读的分段正文', () => {
+  for (const id of ['wu-song', 'lin-chong', 'lu-zhishen']) {
+    const story = heroById(id).stories[0];
+    assert.equal(story.reading.length, 3);
+    assert.ok(story.reading.every((paragraph) => paragraph.length >= 30));
+  }
+});
+
 test('人物画像提示词包含儿童安全风格约束', () => {
   for (const hero of heroes) {
     assert.match(hero.prompt, /儿童水墨国风绘本/);

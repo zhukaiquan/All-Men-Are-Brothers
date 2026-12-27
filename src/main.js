@@ -24,6 +24,10 @@ function sourceLink(chapter) {
   return `<a class="source" href="${chapterUrl(chapter)}" target="_blank" rel="noopener noreferrer">查看原著第 ${chapter} 回 ↗</a>`;
 }
 
+function storyReading(story) {
+  return story.reading ?? [story.text];
+}
+
 function renderStoryFeatures() {
   const featured = ['wu-song', 'lin-chong', 'lu-zhishen'].map((id) => heroById(id));
   $('#story-features').innerHTML = featured.map((hero) => {
@@ -33,7 +37,7 @@ function renderStoryFeatures() {
         <button class="story-feature-main" data-story="${hero.id}" aria-label="阅读${hero.name}的儿童版故事">
           <span class="story-feature-kicker">${hero.nickname} · 第 ${hero.seat} 位</span>
           <strong>${story.title}</strong>
-          <span>${story.text}</span>
+          <span>${storyReading(story)[0]}</span>
           <em>阅读${hero.name}的儿童版故事 →</em>
         </button>
       </article>
@@ -89,7 +93,9 @@ function showHero(id) {
   const storyMarkup = hero.stories.map((story) => `
     <article class="story">
       <p class="story-label">儿童版故事</p>
-      <h3>${story.title}</h3><p>${story.text}</p>${sourceLink(story.chapter)}
+      <h3>${story.title}</h3>
+      <div class="story-reading">${storyReading(story).map((paragraph) => `<p>${paragraph}</p>`).join('')}</div>
+      ${sourceLink(story.chapter)}
     </article>
   `).join('');
   const relations = hero.relations.map(({ relatedId, note, chapter }) => {
