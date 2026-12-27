@@ -71,6 +71,7 @@ function showHero(id) {
   $('#hero-dialog-title').textContent = `${hero.name} · ${hero.nickname}`;
   const storyMarkup = hero.stories.map((story) => `
     <article class="story">
+      <p class="story-label">儿童版故事</p>
       <h3>${story.title}</h3><p>${story.text}</p>${sourceLink(story.chapter)}
     </article>
   `).join('');

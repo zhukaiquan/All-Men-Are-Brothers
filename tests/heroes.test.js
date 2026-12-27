@@ -28,6 +28,15 @@ test('每个人的关联人物都存在，并且可以继续探索', () => {
   }
 });
 
+test('每位好汉都有独立的儿童版故事，而不是重复的占位内容', () => {
+  const titles = new Set(heroes.map((hero) => hero.stories[0].title));
+  assert.equal(heroes.filter((hero) => hero.stories[0].title === '梁山聚义').length, 0);
+  assert.ok(titles.size >= 40);
+  for (const hero of heroes) {
+    assert.ok(hero.stories[0].text.length >= 20, `${hero.name} story should be readable`);
+  }
+});
+
 test('人物画像提示词包含儿童安全风格约束', () => {
   for (const hero of heroes) {
     assert.match(hero.prompt, /儿童水墨国风绘本/);

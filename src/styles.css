@@ -97,6 +97,7 @@ dialog::backdrop { background: #172a22a0; }
 .detail-intro { margin: 14px 0 4px; }
 .detail-note { color: var(--muted); font-size: 13px; }
 .story { border-top: 1px solid var(--line); padding: 15px 0; }
+.story-label { margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
 .story h3 { font-size: 20px; margin-bottom: 5px; }
 .source { color: var(--accent); display: inline-block; font-size: 13px; text-decoration: underline; margin-top: 8px; }
 .relation-title { font-size: 20px; margin: 8px 0 8px; }
