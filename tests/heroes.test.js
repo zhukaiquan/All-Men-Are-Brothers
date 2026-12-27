@@ -85,6 +85,8 @@ test('四种画风都能生成包含人物身份的完整提示词', () => {
   const hero = heroById('lin-chong');
   for (const styleId of Object.keys(portraitStyles)) {
     const prompt = createPortraitPrompt(hero, styleId);
+    assert.match(prompt, /竖版英雄卡.*宽高比 2:3/);
+    assert.match(prompt, /从头到脚完整入画/);
     assert.match(prompt, /林冲/);
     assert.match(prompt, /豹子头/);
     assert.match(prompt, /梁山山水/);

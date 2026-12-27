@@ -67,12 +67,12 @@ h2 { font-family: "Songti SC", "STSong", serif; font-size: 27px; font-weight: 80
 .gold { --hero-color: #806b2c; --hero-light: #f3ebc8; }
 .card-main { display: block; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; }
 .card-main:hover .card-link { color: var(--accent); }
-.portrait { position: relative; isolation: isolate; height: 145px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 55%, var(--hero-light), #f0e9da); }
+.portrait { position: relative; isolation: isolate; width: 100%; aspect-ratio: 2 / 3; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 55%, var(--hero-light), #f0e9da); }
 .portrait::before, .portrait::after { content: ""; position: absolute; z-index: -1; inset: auto; width: 120px; height: 120px; border: 1px solid var(--hero-color); border-radius: 50%; opacity: .24; }
 .portrait::after { width: 105px; height: 105px; border-style: dashed; }
 .portrait-letter { font-size: 82px; color: var(--hero-color); font-weight: 900; font-family: "Songti SC", "STSong", serif; line-height: 1; text-shadow: 2px 3px 0 #fff9; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
-.seat-badge { position: absolute; top: 9px; left: 9px; background: #fffdf0ed; color: #3d483d; border-radius: 6px; padding: 4px 7px; font-size: 11px; font-weight: 700; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--hero-light); }
+.seat-badge { position: absolute; z-index: 1; top: 9px; left: 9px; background: #fffdf0ed; color: #3d483d; border-radius: 6px; padding: 4px 7px; font-size: 11px; font-weight: 700; }
 .portrait-button { margin: auto 12px 12px; min-height: 34px; border-radius: 7px; border: 1px solid #c5bead; padding: 5px 8px; background: #fffdf4ed; color: var(--ink); font-size: 11px; font-weight: 650; }
 .hero-body { padding: 12px 13px 14px; }
 .hero-name { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -131,7 +131,6 @@ textarea { width: 100%; resize: vertical; padding: 10px 12px; border: 1px solid 
   .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .story-feature-grid { grid-template-columns: 1fr; }
   .story-feature-main { min-height: 0; }
-  .portrait { height: 115px; }
   .portrait::before { width: 90px; height: 90px; }
   .portrait::after { width: 78px; height: 78px; }
   .portrait-letter { font-size: 62px; }
