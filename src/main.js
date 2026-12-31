@@ -1,4 +1,4 @@
-import { heroes, heroById, chapterUrl, sourceNote, createPortraitPrompt, portraitStyles } from './heroes.js?v=0.2.3';
+import { heroes, heroById, chapterUrl, sourceNote, createPortraitPrompt, portraitStyles } from './heroes.js?v=0.2.4';
 import { portraitEndpoint, generatePortrait, readPortrait } from './portrait.js';
 
 const $ = (selector) => document.querySelector(selector);
