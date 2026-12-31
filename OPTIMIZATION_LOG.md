@@ -76,3 +76,9 @@
 - 改动　增加 `scripts/build-static.mjs`，将站点构建到 `dist/`，生成 `404.html`、`robots.txt` 和 `sitemap.xml`。增加 GitHub Actions Pages 工作流，推送 `main` 时先运行 `npm run check`，再部署到 GitHub Pages。补充线上元描述、canonical、Open Graph 信息和本地画像存储边界说明，版本更新为 v0.2.4。
 - 验证　`npm run check` 通过，包含 8 项测试、4 个 JavaScript 语法检查和静态构建。Ego Lite 从 `dist/` 冷启动检查全部资源为 200、108 张卡、3 个首页故事入口、吴用故事、关系标题、搜索“金毛犬”和 390 像素宽度无横向溢出。GitHub Actions run `52875115039` 成功，线上地址 `https://zhukaiquan.github.io/All-Men-Are-Brothers/` 再次检查全部资源为 200，核心流程通过。
 - 剩余风险　画像仍只保存在当前浏览器 `localStorage`，不跨设备同步。线上版本尚未经过两个孩子的真实试用，发布完成不等于产品需求已经验证。
+
+## 2026-12-31 · 修复线上模块缓存链
+
+- 发现　`main.js` 和样式已经带版本参数，但 `heroes.js` 无版本地导入 `stories.js`。故事数据变更后，浏览器可能继续使用旧模块缓存。
+- 改动　为 `heroes.js` 对 `stories.js` 的导入增加同一发布版本参数，并通过构建脚本同步到静态产物。
+- 验证　重新运行 `npm run check`，GitHub Actions run `52875736222` 成功。线上最终验收确认 `main.js`、`heroes.js`、`stories.js`、样式均返回 200，108 张卡和吴用故事正常，手机宽度无横向溢出。
