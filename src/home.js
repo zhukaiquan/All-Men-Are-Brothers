@@ -1,6 +1,7 @@
-import { heroes, heroById } from './heroes.js?v=0.3.0';
-import { starters, groups, groupProgress, groupOf, illustrated, storyCount, storyKey, challenges } from './album.js?v=0.3.0';
-import { applyPortraits, avatar, card, escapeText } from './cards.js?v=0.3.0';
+import { heroes, heroById } from './heroes.js?v=0.4.0';
+import { starters, groups, groupProgress, groupOf, illustrated, storyCount, storyKey, challenges } from './album.js?v=0.4.0';
+import { applyPortraits, avatar, card, escapeText } from './cards.js?v=0.4.0';
+import { renderPack } from './pack.js?v=0.4.0';
 
 const $ = selector => document.querySelector(selector);
 const symbols = {
@@ -10,35 +11,43 @@ const symbols = {
   stories: '<path d="M12 6C9 4 4 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-2-1-7-1-10 1v14M6 9l2 .4M16 9.4l2-.4"/>'
 };
 
-function renderCover({ book, cards, gallery }) {
-  const free = !book.starter && starters.some(id => !cards.has(id));
-  const group = groupOf(book.starter);
+export function renderCover({ book, cards, gallery }, stage) {
+  const album = $('#album');
+  if (stage || (!book.pack?.revealed && cards.size < heroes.length)) {
+    renderPack(album, book, cards, stage);
+    applyPortraits(album, gallery);
+    return;
+  }
+  album.classList.remove('pack-cover');
+  const group = groupOf(book.pack?.id || book.starter);
   const recent = [...cards].reverse();
   const withArt = recent.filter(id => gallery[id] || illustrated.has(id));
-  const display = free ? starters : [...new Set([
-    book.starter, ...recent.filter(id => gallery[id]), ...withArt, ...recent,
+  const display = [...new Set([
+    book.pack?.id, book.starter, ...recent.filter(id => gallery[id]), ...withArt, ...recent,
     ...(group?.members || []), ...starters
   ].filter(Boolean))].slice(0, 3);
   const fan = display.map(id => {
     const owned = cards.has(id);
-    const action = owned ? 'card' : free ? 'claim' : 'story';
-    const label = owned ? '装扮' : free ? '选择' : '读故事结交';
+    const action = owned ? 'card' : 'story';
+    const label = owned ? '装扮' : '读故事结交';
     return `<button class="fan-card" data-${action}="${id}" aria-label="${label}${heroById(id).name}">
-      ${card(id, book, { waiting: !free && !owned })}
-      <span class="fan-action">${owned ? '装扮卡片' : free ? '选' + heroById(id).name : '去结交'}</span>
+      ${card(id, book, { waiting: !owned })}
+      <span class="fan-action">${owned ? '装扮卡片' : '去结交'}</span>
     </button>`;
   }).join('');
-  $('#album').innerHTML = `
+  album.innerHTML = `
     <div class="cover-copy">
       <p class="eyebrow">水 浒 传 <i></i> 英 雄 册</p>
-      <h1 id="album-title">${free ? '选一位好汉<br>开启英雄册' : '我的英雄册'}</h1>
-      <p class="cover-note">${free ? '点一张卡，给你的第一位伙伴换上新装扮。' : `已经结交了 <b>${cards.size}</b> 位好汉。点卡片就能翻面、装扮。`}</p>
+      <h1 id="album-title">我的英雄册</h1>
+      <p class="cover-note">已经结交了 <b>${cards.size}</b> 位好汉。点卡片就能翻面、装扮。</p>
       <div class="cover-actions">
-        ${free ? '' : `<button class="primary-button" data-library="cards">看我的卡片</button>`}
-        <a class="text-button" href="${free ? '#story-start' : '#quests'}">${free ? '先读儿童版故事' : '去找伙伴'} <span aria-hidden="true">→</span></a>
+        <button class="primary-button" data-library="cards">看我的卡片</button>
+        <a class="text-button" href="#quests">去找伙伴 <span aria-hidden="true">→</span></a>
       </div>
+      ${book.pack ? '<button class="replay-pack" data-pack="replay">重温拆包</button>' : ''}
     </div>
     <div class="fan">${fan}</div>`;
+  applyPortraits(album, gallery);
 }
 
 function renderProgress({ cards, gallery, book }) {
@@ -113,11 +122,10 @@ export function renderHeroes({ book, cards, gallery }) {
   applyPortraits($('#hero-cards'), gallery);
 }
 
-export function renderHome(state) {
-  const { book, gallery } = state;
+export function renderHome(state, stage) {
+  const { book } = state;
   $('#profile').innerHTML = `${avatar(book.avatar)}<strong>${escapeText(book.name)}</strong><span>换册 ⌄</span>`;
-  renderCover(state);
-  applyPortraits($('#album'), gallery);
+  renderCover(state, stage);
   renderProgress(state);
   renderQuests(state);
   renderHeroes(state);

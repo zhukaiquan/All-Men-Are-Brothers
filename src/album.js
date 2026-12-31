@@ -1,4 +1,4 @@
-import { heroes, heroById } from './heroes.js?v=0.3.0';
+import { heroes, heroById } from './heroes.js?v=0.4.0';
 
 export const starters = ['wu-song', 'lin-chong', 'lu-zhishen'];
 export const avatars = [...starters, 'hu-san-niang', 'ruan-xiao-qi', 'wu-yong'];
@@ -93,25 +93,45 @@ export const storyCount = new Set(heroes.map(hero => storyKey(hero.id))).size;
 export const groupOf = id => groups.find(group => group.members.includes(id));
 
 export function collected(book) {
+  // v0.3 的明选起始卡继续保留。新卡翻到正面后才算结交。
   const cards = new Set(book.starter ? [book.starter] : []);
+  if (book.pack?.revealed) cards.add(book.pack.id);
   for (const key of book.read) {
     for (const id of castById.get(key)) cards.add(id);
   }
   return cards;
 }
 
-export function claimStarter(book, id) {
-  if (book.starter || !starters.includes(id) || collected(book).has(id)) return false;
-  book.starter = id;
+// 撕开时先记住卡片，翻面才入册。刷新或重播都沿用同一张。
+export function openPack(book, random = Math.random) {
+  if (book.pack) return book.pack;
+  const owned = collected(book);
+  const options = [...illustrated].filter(id => !owned.has(id));
+  if (!options.length) {
+    for (const hero of heroes) if (!owned.has(hero.id)) options.push(hero.id);
+  }
+  if (!options.length) return null;
+  book.pack = { id: options[Math.floor(random() * options.length)], revealed: false };
+  return book.pack;
+}
+
+export function revealPack(book) {
+  if (!book.pack || book.pack.revealed) return false;
+  book.pack.revealed = true;
   return true;
+}
+
+export function newCompanions(cards, id) {
+  return castById.get(id).filter(member => !cards.has(member));
 }
 
 export function finishStory(book, id) {
   const key = storyKey(id);
   if (!key || book.read.includes(key)) return [];
-  const owned = collected(book);
+  const added = newCompanions(collected(book), id);
   book.read.push(key);
-  return castById.get(id).filter(member => !owned.has(member));
+  if (added.includes(book.pack?.id)) revealPack(book);
+  return added;
 }
 
 export function groupProgress(group, cards) {
@@ -159,6 +179,8 @@ export function restoreBook(slot, saved) {
     name: name || ['小侠一号', '小侠二号'][slot],
     avatar: avatars.includes(saved?.avatar) ? saved.avatar : avatars[slot],
     starter: starters.includes(saved?.starter) ? saved.starter : null,
+    pack: heroById(saved?.pack?.id)
+      ? { id: saved.pack.id, revealed: saved.pack.revealed === true } : null,
     read: [...new Set(array(saved?.read).map(storyKey).filter(Boolean))],
     solved: challenges.map(item => item.id).filter(id => array(saved?.solved).includes(id)),
     outfits: {}

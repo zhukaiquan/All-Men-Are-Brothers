@@ -1,5 +1,5 @@
-import { heroById } from './heroes.js?v=0.3.0';
-import { appearance, decorations, illustrated } from './album.js?v=0.3.0';
+import { heroById } from './heroes.js?v=0.4.0';
+import { appearance, decorations, illustrated } from './album.js?v=0.4.0';
 
 export function escapeText(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');

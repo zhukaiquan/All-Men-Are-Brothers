@@ -1,12 +1,12 @@
 {
   "name": "all-men-are-brothers",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 8765 --bind 127.0.0.1",
     "test": "node --test",
     "build": "node scripts/build-static.mjs",
-    "check": "npm test && node --check src/heroes.js && node --check src/stories.js && node --check src/album.js && node --check src/library.js && node --check src/cards.js && node --check src/home.js && node --check src/editor.js && node --check src/main.js && node --check src/portrait.js && npm run build"
+    "check": "npm test && node --check src/heroes.js && node --check src/stories.js && node --check src/album.js && node --check src/library.js && node --check src/cards.js && node --check src/pack.js && node --check src/home.js && node --check src/editor.js && node --check src/main.js && node --check src/portrait.js && npm run build"
   }
 }

@@ -1,0 +1,182 @@
+/* 开册礼。画卷留在原地，孩子在同一个位置撕袋、猜人、翻卡。 */
+#album.pack-cover {
+  grid-template-columns: 50% 50%;
+  aspect-ratio: 2.76;
+}
+#album.pack-cover::before {
+  background: radial-gradient(ellipse 42% 69% at 19% 44%, #fff7e1e0 2%, #fff4dbb0 57%, transparent 97%);
+}
+.pack-cover .cover-copy { padding-left: 11%; }
+.pack-cover h1 { font-size: clamp(42px, 4.4vw, 62px); line-height: 1.16; margin: 14px 0; }
+.pack-cover h1 small {
+  display: block; width: max-content; font: 800 .39em/1.3 var(--song);
+  letter-spacing: .1em; margin-bottom: 6px; color: var(--accent);
+}
+.pack-cover .cover-note { max-width: 21em; line-height: 1.7; text-wrap: balance; }
+.pack-cover .cover-actions { gap: 22px; margin-top: 20px; }
+.pack-cover .primary-button {
+  min-height: 50px; padding-inline: 24px; gap: 12px; border-radius: 10px;
+  font-size: 17px; letter-spacing: .06em; background: linear-gradient(#c74324, #a6311d);
+  border-color: #97341f; box-shadow: 0 3px #812a1b, 0 6px 16px #8734183b, inset 0 1px #ffbd8380;
+}
+.pack-cover .primary-button:hover { filter: brightness(1.09); }
+.pack-cover .primary-button:active { transform: translateY(2px); box-shadow: 0 1px #812a1b; }
+.pack-cover .primary-button span { font-size: 1.3em; line-height: 1; }
+.pack-cover .text-button, .replay-pack { color: #6d2e20; }
+.replay-pack { display: flex; align-items: center; min-height: 42px; gap: 8px; margin-top: 8px; font-weight: 650; font-size: 14px; }
+.replay-pack::before { content: "↶"; font: 700 1.35em/1 sans-serif; }
+.replay-pack[data-pack="replay"]::before {
+  content: ""; width: 24px; height: 29px; transform: rotate(-8deg); background: url("./art/snack.webp") center / contain no-repeat;
+}
+.replay-pack:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pack-stage {
+  position: relative; align-self: stretch; display: grid; place-items: center;
+  margin-right: 10%; isolation: isolate; user-select: none; -webkit-user-select: none;
+}
+.pack-stage::before {
+  content: ""; position: absolute; inset: -10% 0; z-index: -1;
+  background: radial-gradient(closest-side, #fff8acf0, #ffe09566 57%, transparent);
+}
+.pack-hit {
+  position: absolute; height: 79%; aspect-ratio: 10 / 13;
+  perspective: 1200px; border-radius: 10%; -webkit-tap-highlight-color: transparent;
+}
+.pack-hit[data-pack="tear"] { touch-action: pan-y; cursor: grab; }
+.pack-hit[data-pack="tear"]:active { cursor: grabbing; }
+.pack-hit[data-pack="tear"] :is(.snack, .prize) { pointer-events: auto; }
+.snack, .packet-strip, .packet-body { position: absolute; inset: 0; pointer-events: none; }
+.snack {
+  --cut: 0 14.3%, 8% 14%, 12% 14.7%, 15% 13.3%, 19% 14.5%, 26% 13.8%, 35% 14.8%, 40% 14%, 49% 14.9%, 56% 14%, 61% 14.6%, 67% 13.8%, 72% 14.4%, 76% 13.4%, 81% 14.6%, 92% 13.8%, 100% 14.4%;
+  transform: translate(-12%, 0) rotate(-8deg);
+  filter: drop-shadow(0 18px 14px #142d30a6) drop-shadow(1px 3px 2px #4725154a);
+  transition: transform .22s;
+}
+.packet-strip, .packet-body { background: url("./art/snack.webp") center / 100% 100% no-repeat; }
+.packet-body { clip-path: polygon(var(--cut), 100% 100%, 0 100%); }
+.packet-strip {
+  clip-path: polygon(var(--cut), 100% 0, 0 0); transform-origin: var(--hinge, 100%) 14%;
+  transform: translateY(.19%) rotate(var(--peel, 0deg));
+}
+.tear-note {
+  position: absolute; left: 58%; top: 11%; color: #fff5ce; font-size: 14px; font-weight: 700;
+  letter-spacing: .04em; padding: 6px 13px; border-radius: 18px 18px 18px 4px;
+  background: #1b4139; border: 1px solid #f8d382; pointer-events: none;
+  transform: rotate(4deg); box-shadow: 1px 3px 6px #13333250; white-space: nowrap;
+}
+.tear-note b { font-size: 16px; color: #ffda85; }
+.prize {
+  display: block; position: absolute; height: 96%; top: 2%; left: 50%; aspect-ratio: 2 / 3;
+  transform: translateX(-50%); transform-style: preserve-3d; pointer-events: none;
+}
+.prize .collectible, .prize-back {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 16px 27px -7px #071f21a8, 0 3px 7px #10252370;
+}
+.prize-back { background: #173f3b url("./art/card-back.webp") center / cover; border-radius: 6% / 4%; }
+.prize-back::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(125deg, transparent 25%, #fff0bd40 43%, transparent 61%);
+}
+.is-sealed .prize, .is-replay .prize { transform: translate(-8%, 4%) rotate(14deg) scale(.84); }
+.is-sealed .tear-note b, .is-replay .tear-note b { display: inline-block; transform: rotate(-160deg); }
+@media (hover: hover) {
+  .pack-hit[data-pack="tear"]:hover .snack { transform: translate(-12%, -1.5%) rotate(-5deg) scale(1.025); }
+  .pack-hit[data-pack="flip"]:hover .prize-back { box-shadow: 0 0 0 3px #fff1ae, 0 11px 22px #14382b91; }
+}
+.pack-sparks { position: absolute; inset: 5% 0; pointer-events: none; }
+.pack-sparks i {
+  background: #fff5b9; position: absolute; width: 6%; aspect-ratio: .78;
+  clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 35%);
+  animation: sparkle 2.9s ease-in-out 2;
+}
+.pack-sparks i:nth-child(1) { top: 21%; left: 11%; }
+.pack-sparks i:nth-child(2) { width: 3.4%; top: 17%; left: 17%; animation-delay: -.8s; }
+.pack-sparks i:nth-child(3) { width: 4%; top: 73%; left: 13%; animation-delay: -.5s; }
+.pack-sparks i:nth-child(4) { width: 5%; top: 15%; right: 7%; animation-delay: -.7s; }
+.pack-sparks i:nth-child(5) { width: 7%; top: 60%; right: 2%; }
+.pack-sparks i:nth-child(6) { width: 3.2%; top: 70%; right: 9%; animation-delay: -1.2s; }
+.pack-sparks i:nth-child(7) { width: 4.5%; top: 86%; right: 24%; animation-delay: -.9s; }
+@keyframes sparkle {
+  0%, 100% { transform: scale(1); }
+  54% { transform: scale(.5) rotate(18deg); opacity: .5; }
+}
+
+/* 先撕掉热封条，袋身往下落，卡片从袋口滑出来。 */
+.is-opening .packet-strip { animation: tear-strip .64s ease-in both; }
+.is-opening .packet-body { animation: drop-wrapper .78s .12s cubic-bezier(.64,0,.67,.6) both; }
+.is-opening .prize { animation: draw-card 1.05s cubic-bezier(.35,0,.16,1); }
+@keyframes tear-strip {
+  0% { transform: translateY(.19%); }
+  28% { transform: rotate(8deg) translate(-2%, -2%); }
+  46% { transform: rotate(13deg) translate(-6%, -4%); }
+  100% { transform: rotate(33deg) translate(-45%, -39%); opacity: 0; }
+}
+@keyframes drop-wrapper {
+  0% { transform: translateY(0); }
+  26% { transform: translateY(5%) scale(.98, .91) rotate(4deg); }
+  75% { opacity: 1; }
+  100% { transform: translate(16%, 132%) rotate(28deg) scale(.85, .73); opacity: 0; }
+}
+@keyframes draw-card {
+  0% { transform: translate(-8%, 4%) rotate(14deg) scale(.84); }
+  29% { transform: translate(-57%, 5%) rotate(-8deg) scale(.74); }
+  74% { transform: translate(-50%, -7%) rotate(-4deg) scale(.98); }
+  100% { transform: translateX(-50%); }
+}
+.prize .collectible { transform: rotateY(180deg); }
+.is-reveal .prize, .is-repeat .prize { transform: translateX(-50%) rotateY(180deg); animation: reveal-hero .74s cubic-bezier(.16,.7,.22,1); }
+.is-reveal::before, .is-repeat::before { animation: golden-light .95s ease-out; }
+@keyframes reveal-hero {
+  from { transform: translateX(-50%); }
+  62% { transform: translateX(-50%) rotateY(191deg) scale(1.045); }
+  to { transform: translateX(-50%) rotateY(180deg); }
+}
+@keyframes golden-light {
+  0% { opacity: .5; }
+  40% { transform: scale(1.3); filter: brightness(1.45); }
+  100% { opacity: 1; }
+}
+
+@media (min-width: 781px) and (max-width: 1000px) {
+  .pack-cover .cover-copy { padding-left: 8%; }
+  .pack-cover h1 { font-size: 40px; }
+  .pack-cover .cover-note { font-size: 15px; max-width: 19em; }
+  .pack-stage { margin-right: 6%; }
+  .tear-note { font-size: 12px; }
+}
+@media (max-width: 780px) {
+  #album.pack-cover {
+    grid-template-columns: 1fr; grid-template-rows: auto auto; aspect-ratio: auto;
+    padding: 20px 12px 24px; gap: 14px; background-position: 42% bottom;
+  }
+  #album.pack-cover::before { background: linear-gradient(#fff2d9f2 4%, #fff6dcca 33%, transparent 72%); }
+  .pack-cover .cover-copy { display: contents; }
+  .pack-cover .pack-caption { order: 1; }
+  .pack-stage { order: 2; width: min(98%, 445px); height: clamp(228px, 63vw, 308px); justify-self: center; margin: 0; }
+  .pack-cover .cover-actions { order: 3; gap: 18px; margin: 0; }
+  .pack-cover .replay-pack { order: 4; margin: -6px auto -10px; }
+  .pack-cover h1 { font-size: clamp(24px, 6.6vw, 37px); margin: 5px 0; line-height: 1.35; text-wrap: balance; }
+  .pack-cover h1 small { display: inline-block; margin: 0 10px 0 0; font-size: .66em; }
+  .pack-cover .cover-note { font-size: 14px; margin-inline: auto; max-width: 26em; }
+  .pack-cover .primary-button { min-height: 46px; font-size: 16px; padding-inline: 17px; }
+  .pack-cover .cover-actions .text-button { padding-inline: 0; }
+  .pack-cover .text-button, .pack-cover .replay-pack { color: #fff4d0; text-shadow: 0 2px 3px #153126; font-size: 15px; }
+  .pack-cover a.text-button { border-bottom-color: #fff0c5; }
+  .pack-cover .cover-actions a:hover { color: white; }
+  .pack-hit { height: 92%; }
+  .tear-note { font-size: 12px; top: 2%; left: 61%; padding: 4px 10px; }
+  .cover-copy > .replay-pack { margin-inline: auto; }
+  .is-sealed .prize, .is-replay .prize { transform: translate(-14%, 3%) rotate(12deg) scale(.81); }
+}
+@media (max-width: 380px) {
+  .pack-cover .cover-note { font-size: 13px; }
+  .pack-cover h1 { font-size: 22px; }
+  .pack-cover .text-button { font-size: 14px; }
+  .pack-cover .primary-button { padding-inline: 12px; gap: 8px; }
+  .pack-cover .cover-actions { gap: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-opening .snack { display: none; }
+  .snack, .packet-strip { transition: none; }
+  .pack-stage *, .pack-stage::before { animation: none !important; }
+}

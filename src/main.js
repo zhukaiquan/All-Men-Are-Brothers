@@ -1,12 +1,13 @@
-import { heroes, heroById, chapterUrl, sourceNote } from './heroes.js?v=0.3.0';
+import { heroes, heroById, chapterUrl, sourceNote } from './heroes.js?v=0.4.0';
 import {
   avatars, groups, groupOf, groupProgress, clues, decorations, challenges,
-  collected, claimStarter, storyKey, finishStory, appearance, dress, unlocked, answerChallenge
-} from './album.js?v=0.3.0';
-import { loadLibrary, saveBook, openGallery } from './library.js?v=0.3.0';
-import { renderHome, renderHeroes } from './home.js?v=0.3.0';
-import { applyPortraits, avatar, card, cardBack, escapeText } from './cards.js?v=0.3.0';
-import { setupEditor } from './editor.js?v=0.3.0';
+  collected, openPack, revealPack, storyKey, newCompanions, finishStory, appearance, dress, unlocked, answerChallenge
+} from './album.js?v=0.4.0';
+import { loadLibrary, saveBook, openGallery } from './library.js?v=0.4.0';
+import { renderCover, renderHome, renderHeroes } from './home.js?v=0.4.0';
+import { applyPortraits, avatar, card, cardBack, escapeText } from './cards.js?v=0.4.0';
+import { enableTearing } from './pack.js?v=0.4.0';
+import { setupEditor } from './editor.js?v=0.4.0';
 
 const $ = selector => document.querySelector(selector);
 const dialog = $('#hero-dialog');
@@ -122,12 +123,12 @@ function showLibrary(type) {
   }
   const drawings = type === 'drawings';
   const shown = drawings ? heroes.filter(hero => gallery[hero.id]).map(hero => hero.id) : [...cards].reverse();
-  const empty = drawings ? '可以从任意一张人物卡开始，复制提示词，导入自己的画。' : '先选一张起始卡，或读完一篇故事结交好汉。';
+  const empty = drawings ? '可以从任意一张人物卡开始，复制提示词，导入自己的画。' : '撕开干脆面，或读完一篇故事结交好汉。';
   const list = shown.map(id => `<button ${cards.has(id) ? 'data-card' : 'data-create'}="${id}">
     ${card(id, book, { signed: true })}<span>${cards.has(id) ? '翻面 · 装扮' : '更换画像'}</span></button>`).join('');
   openPage('shelf-page', `${drawings ? '自创画像' : '我的卡片'} · ${shown.length} 张`, shown.length
     ? `<div class="shelf">${list}</div>`
-    : `<p>${empty}</p><button class="primary-button" data-jump="${drawings ? 'heroes' : 'album'}">${drawings ? '去创作' : '去选卡'} →</button>`);
+    : `<p>${empty}</p><button class="primary-button" data-jump="${drawings ? 'heroes' : 'album'}">${drawings ? '去创作' : '去拆包'} →</button>`);
 }
 
 function showStory(id) {
@@ -140,7 +141,8 @@ function showStory(id) {
     const label = story === next ? '同一篇' : `第 ${next.chapters.join('、')} 回`;
     return `<li><button data-story="${related.id}"><strong>${related.name}</strong><span>《${next.title}》</span><small>${label} →</small></button></li>`;
   }).join('');
-  const btn = read ? `查看${hero.name}的卡片` : cards.has(id) ? '读完了，盖上已读印' : `读完了，结交${story.cast.join('、')}`;
+  const remaining = newCompanions(cards, id);
+  const btn = read ? `查看${hero.name}的卡片` : remaining.length ? `读完了，结交${names(remaining)}` : '读完了，盖上已读印';
   const quiz = challenges.find(item => storyKey(item.hero) === storyKey(id) && !book.solved.includes(item.id))
     || challenges.find(item => storyKey(item.hero) === storyKey(id));
   openPage('story-page', `${hero.name} · ${hero.nickname}`, `
@@ -311,7 +313,7 @@ function checkAnswer(button) {
   $('#feedback').innerHTML = `<strong>答对了！${first ? '获得军师印章。' : ''}</strong><p>${question.reason}</p>
     <div class="editor-actions">
       <button class="primary-button" data-quiz="${next.id}">${book.solved.length === challenges.length ? '再玩一题' : '下一题'} →</button>
-      ${hero ? `<button class="secondary-button" data-card="${hero}">去盖印章</button>` : '<button class="secondary-button" data-jump="album">选一张卡盖章</button>'}
+      ${hero ? `<button class="secondary-button" data-card="${hero}">去盖印章</button>` : '<button class="secondary-button" data-jump="album">拆包领卡盖章</button>'}
     </div>`;
 }
 
@@ -343,10 +345,42 @@ const showEditor = setupEditor({
   onChange: (owner, id) => { if (owner === slot) refreshArt(id); }
 });
 
+const tearSound = new Audio('./src/art/tear.mp3');
+tearSound.volume = .35;
+enableTearing($('#album'));
+
+function playPack(action) {
+  let stage;
+  if (action === 'tear') {
+    const first = !book.pack;
+    if (!openPack(book)) return;
+    if (first) save();
+    tearSound.currentTime = 0;
+    tearSound.play().catch(() => {}); // 浏览器静音或阻止播放时照常开包
+    stage = 'opening';
+  } else if (action === 'flip') {
+    if (revealPack(book)) {
+      save();
+      stage = 'reveal';
+    } else {
+      stage = 'repeat';
+    }
+  } else if (action === 'replay') {
+    stage = 'replay';
+  }
+  if (stage === 'reveal') renderHome(current(), stage);
+  else renderCover(current(), stage);
+  dirty = false;
+  $('#album .primary-button').focus({ preventScroll: true });
+}
+
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
   const data = button.dataset;
+  // 手快连点时，先让卡片从袋里滑出来，避免跳过猜人或直接打开装扮。
+  if (event.detail && button.closest('.pack-cover') &&
+      $('.prize')?.getAnimations().some(animation => animation.currentTime < 400)) return;
   if (data.close) document.getElementById(data.close).close();
   if (data.jump) {
     dialog.close();
@@ -360,15 +394,13 @@ document.addEventListener('click', event => {
   if (data.card) showCard(data.card);
   if ('flip' in data) flipCard($('#card-back').hidden);
   if (data.dress) changeDecoration(button);
-  if (data.claim && claimStarter(book, data.claim)) {
-    save();
-    showCard(data.claim, `结交了${heroById(data.claim).name}！`);
-  }
+  if (data.pack) playPack(data.pack);
   if (data.finish) {
     const added = finishStory(book, data.finish);
     save();
     const title = added.length > 1 ? `获得 ${added.length} 张英雄卡！` : added.length ? `结交了${names(added)}！` : '故事已读完！';
-    showCard(data.finish, title, added);
+    const featured = added.length && !added.includes(data.finish) ? added[0] : data.finish;
+    showCard(featured, title, added);
   }
   if (data.create) {
     const group = getGroup(data.create);
@@ -377,7 +409,8 @@ document.addEventListener('click', event => {
   if (data.quiz) showQuiz(data.quiz);
   if ('answer' in data) checkAnswer(button);
   if ('help' in data) openPage('help-page', '怎么玩', `
-    <h3>选一张卡，换个装扮</h3><p>右上角可以改昵称、换头像或切换英雄册。第一次从武松、林冲和鲁智深里选一位。点卡片就能翻面、选卡框、换背景和盖章。</p>
+    <h3>撕开干脆面，猜猜是谁</h3><p>右上角可以切换两本英雄册，每本送一包干脆面。横着撕开袋口，也可以点一下包装。看线索猜一猜，翻开卡片就自动收进册子。重温拆包时还是原来那张卡。</p>
+    <h3>装扮你的英雄卡</h3><p>点卡片就能翻面、选卡框、换背景和盖章。用自己的昵称署名，还能在右上角换头像。</p>
     <h3>读完故事，结交好汉</h3><p>每篇末尾都有“读完了”按钮。一篇里有几位主角，就能一次结交几位。全部故事随时都能读。</p>
     <h3>跟着线索找伙伴</h3><p>集齐一组能解锁新装扮和合影。小小军师可以随时玩，答错了能再试，不影响收卡。</p>
     <h3>自己来画</h3><p>18 位好汉带有基础画像，其余是山水字牌。每位都能换上自己的画。画像和进度只保存在当前浏览器，请保留喜欢的原图。</p>`);

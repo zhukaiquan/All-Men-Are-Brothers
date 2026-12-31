@@ -1,7 +1,7 @@
-import { heroById, createPortraitPrompt, portraitStyles } from './heroes.js?v=0.3.0';
-import { groupPrompt } from './album.js?v=0.3.0';
-import { portraitEndpoint, generatePortrait, readPortrait } from './portrait.js?v=0.3.0';
-import { writePortrait } from './library.js?v=0.3.0';
+import { heroById, createPortraitPrompt, portraitStyles } from './heroes.js?v=0.4.0';
+import { groupPrompt } from './album.js?v=0.4.0';
+import { portraitEndpoint, generatePortrait, readPortrait } from './portrait.js?v=0.4.0';
+import { writePortrait } from './library.js?v=0.4.0';
 
 const $ = selector => document.querySelector(selector);
 const dialog = $('#portrait-dialog');

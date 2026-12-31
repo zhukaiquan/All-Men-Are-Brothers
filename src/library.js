@@ -1,5 +1,5 @@
-import { heroes } from './heroes.js?v=0.3.0';
-import { groups, restoreBook } from './album.js?v=0.3.0';
+import { heroes } from './heroes.js?v=0.4.0';
+import { groups, restoreBook } from './album.js?v=0.4.0';
 
 const activeKey = 'liangshan-active-v1';
 const bookKey = slot => `liangshan-book-v1:${slot}`;
