@@ -1,4 +1,4 @@
-import { stories } from './stories.js?v=0.2.4';
+import { stories } from './stories.js?v=0.3.0';
 
 export const chapterUrl = (chapter) => `https://zh.wikisource.org/wiki/水滸傳_(100回本)/第${String(chapter).padStart(3, '0')}回`;
 

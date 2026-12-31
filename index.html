@@ -3,80 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#273e36">
-  <meta name="description" content="给孩子看的《水浒传》108 将人物故事图鉴，读儿童版故事，认识人物关系，再沿着故事继续探索。">
-  <meta property="og:title" content="我的梁山 · 108 将人物图鉴">
-  <meta property="og:description" content="给孩子看的《水浒传》108 将人物故事图鉴。">
+  <meta name="theme-color" content="#f7f3e8">
+  <meta name="description" content="为孩子准备的水浒英雄册。收集和装扮 108 将英雄卡，读 63 篇儿童版故事，沿着线索结交梁山好汉。">
+  <meta property="og:title" content="我的梁山 · 水浒英雄册">
+  <meta property="og:description" content="收集自己喜欢的英雄卡，和梁山好汉一起读故事、找伙伴。">
   <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./src/art/seal.svg">
   <link rel="canonical" href="https://zhukaiquan.github.io/All-Men-Are-Brothers/">
-  <title>我的梁山 · 108 将人物图鉴</title>
-  <link rel="stylesheet" href="./src/styles.css?v=0.2.4">
-  <script type="module" src="./src/main.js?v=0.2.4"></script>
+  <title>我的梁山 · 水浒英雄册</title>
+  <link rel="stylesheet" href="./src/styles.css?v=0.3.0">
+  <script type="module" src="./src/main.js?v=0.3.0"></script>
 </head>
-<body>
+<body id="top">
   <header class="site-header">
-    <a class="brand" href="#top"><span class="brand-seal" aria-hidden="true">梁</span><span>我的梁山</span></a>
+    <a class="brand" href="#top"><span class="brand-seal" aria-hidden="true">梁</span>我的梁山</a>
     <nav aria-label="主要导航">
+      <a href="#album">英雄册</a>
+      <a href="#quests">梁山奇遇</a>
+      <a href="#story-start">儿童版故事</a>
       <a href="#heroes">108 将图鉴</a>
-      <a href="#about">怎么玩</a>
     </nav>
+    <button id="profile" type="button" data-profile></button>
   </header>
 
-  <main id="top">
-    <section class="intro">
-      <p class="intro-label">水浒传 · 人物故事图鉴</p>
-      <h1>认识梁山的<br class="mobile-break">一百零八位好汉</h1>
-      <p>从一个人物开始，沿着他遇见的人，继续读他们的故事。</p>
-      <a class="primary-button" href="#story-start">先读儿童版故事 <span aria-hidden="true">↓</span></a>
-    </section>
+  <main>
+    <noscript>请启用浏览器的 JavaScript，打开英雄册和儿童版故事。</noscript>
+    <p id="storage-warning" role="alert" hidden></p>
+    <section id="album" aria-labelledby="album-title"></section>
+    <div id="progress" aria-label="收集进度"></div>
 
-    <section id="story-start" class="section story-start" aria-labelledby="story-start-title">
+    <section id="quests" class="section" aria-labelledby="quest-title">
       <div class="section-heading">
-        <div>
-          <h2 id="story-start-title">儿童版故事</h2>
-          <p class="section-subtitle">先读一段短故事，再沿着人物关系继续探索。</p>
-        </div>
-        <span class="section-note">点击卡片直接阅读</span>
+        <h2 id="quest-title"><span class="seal" aria-hidden="true">寻</span>梁山奇遇</h2>
+        <p>集齐一组好汉，解锁新装扮和合影</p>
       </div>
-      <div id="story-features" class="story-feature-grid"></div>
+      <div id="group-list" class="three-columns"></div>
     </section>
 
-    <section id="heroes" class="section">
+    <section id="story-start" class="section" aria-labelledby="story-start-title">
       <div class="section-heading">
-        <div>
-          <h2>108 将图鉴</h2>
-          <p class="section-subtitle">点开任意一张卡片，就能读儿童版故事。一起经历的事，写在同一篇里。</p>
-        </div>
-        <span id="hero-count" class="section-note">108 位好汉</span>
+        <h2 id="story-start-title"><span class="seal" aria-hidden="true">读</span>儿童版故事</h2>
+        <button type="button" class="text-button" data-library="stories">全部 63 篇 <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="story-features" class="three-columns"></div>
+      <div id="challenge"></div>
+    </section>
+
+    <section id="heroes" class="section" aria-labelledby="atlas-title">
+      <div class="section-heading">
+        <h2 id="atlas-title"><span class="seal" aria-hidden="true">鉴</span>108 将图鉴</h2>
+        <span id="hero-count"></span>
       </div>
       <div class="search-bar">
         <label for="hero-search">查找人物</label>
-        <input id="hero-search" type="search" placeholder="搜索姓名、绰号或星号" autocomplete="off">
+        <input id="hero-search" type="search" placeholder="搜姓名、绰号、星号或本领" autocomplete="off">
         <button id="clear-search" type="button" class="subtle-button" hidden>清除</button>
       </div>
       <p id="search-status" class="status-line" aria-live="polite"></p>
       <div id="hero-cards" class="hero-grid"></div>
     </section>
 
-    <section id="about" class="section about">
-      <div class="section-heading"><h2>怎么玩</h2><span class="section-note">适合边听播客边探索</span></div>
-      <div class="about-grid">
-        <article><span class="about-number">01</span><h3>先找一个人</h3><p>从熟悉的林冲、武松、鲁智深开始，也可以直接搜索任何一位好汉。</p></article>
-        <article><span class="about-number">02</span><h3>读一个故事</h3><p>每张卡片先给一个短故事，再附上原著回目，想听更多时可以回到播客或原著。</p></article>
-        <article><span class="about-number">03</span><h3>沿着关系继续</h3><p>读完后，选一个新故事接着读。标着“同一篇”的好汉和他一起经历了这件事。</p></article>
-      </div>
-    </section>
-
     <footer class="site-footer">
-      <p>儿童版故事根据《水浒传》百回本改写。每篇故事末尾都可以找到对应的原著回目。</p>
-      <a href="https://zh.wikisource.org/wiki/水滸傳_(100回本)/第071回" target="_blank" rel="noopener noreferrer">原著第七十一回 · 梁山泊英雄排座次 ↗</a>
+      <p>儿童版故事根据《水浒传》百回本改写。每篇故事都附有原著回目。</p>
+      <button class="text-button" type="button" data-help>怎么玩</button>
+      <a href="https://zh.wikisource.org/wiki/水滸傳_(100回本)/第071回" target="_blank" rel="noopener noreferrer">原著 · 英雄排座次 ↗</a>
     </footer>
   </main>
 
   <dialog id="hero-dialog" aria-labelledby="hero-dialog-title">
     <div class="dialog-header">
-      <h2 id="hero-dialog-title">人物故事</h2>
-      <button type="button" class="icon-button" data-close="hero-dialog" aria-label="关闭故事">×</button>
+      <h2 id="hero-dialog-title" tabindex="-1">人物故事</h2>
+      <button type="button" class="icon-button" data-close="hero-dialog" aria-label="关闭窗口">×</button>
     </div>
     <div id="hero-detail"></div>
   </dialog>
@@ -87,23 +84,26 @@
       <button type="button" class="icon-button" data-close="portrait-dialog" aria-label="关闭创作">×</button>
     </div>
     <div class="portrait-editor">
-      <p>想象他长什么样？选择画风，复制提示词到 GPT 图片或其他生图工具。生图时选竖版 2:3（比如 1024 × 1536），再回来点“导入画像”。画像只保存在当前浏览器，不会上传到这个网站。</p>
-      <label for="portrait-style">选择画风</label>
-      <select id="portrait-style">
-        <option value="ink-wash" selected>儿童水墨国风（默认）</option>
-        <option value="green-landscape">青绿山水国风</option>
-        <option value="chibi-card">Q 版国风英雄卡</option>
-        <option value="retro-collectible">怀旧水浒收藏卡</option>
-      </select>
-      <label for="portrait-prompt">我的画像描述</label>
-      <textarea id="portrait-prompt" rows="6" maxlength="800"></textarea>
+      <p id="portrait-instruction"></p>
+      <div id="style-picker">
+        <label for="portrait-style">选择画风</label>
+        <select id="portrait-style">
+          <option value="ink-wash" selected>儿童水墨国风（默认）</option>
+          <option value="green-landscape">青绿山水国风</option>
+          <option value="chibi-card">Q 版国风英雄卡</option>
+          <option value="retro-collectible">怀旧水浒收藏卡</option>
+        </select>
+      </div>
+      <label for="portrait-prompt">我的画面描述</label>
+      <textarea id="portrait-prompt" rows="5" maxlength="1200"></textarea>
       <div class="editor-actions">
-        <button type="button" id="copy-prompt" class="secondary-button">复制描述</button>
+        <button type="button" id="copy-prompt" class="secondary-button">复制提示词</button>
         <button type="button" id="generate-portrait" class="primary-button" hidden>生成画像</button>
-        <button type="button" id="choose-portrait" class="secondary-button">导入画像</button>
+        <button type="button" id="choose-portrait" class="primary-button">导入画像</button>
         <input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
       </div>
       <p id="portrait-status" class="status-line" aria-live="polite"></p>
+      <div id="preview-art"></div>
       <button type="button" id="remove-portrait" class="subtle-button" hidden>移除当前画像</button>
     </div>
   </dialog>
